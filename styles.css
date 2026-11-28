@@ -1,0 +1,699 @@
+
+/* ------------------------------
+   GENERAL STYLING
+------------------------------ */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Nunito", sans-serif;
+    font-weight: 400;
+    background-color: #050c38;
+    color: white;
+}
+
+
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    height: 123px;
+
+    position: relative;
+    overflow: hidden;
+
+    background-image: url("greenhillheader.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.sega-logo {
+    width: 155px;
+
+    position: absolute;
+    left: 30px;
+    top: 17px;
+
+    z-index: 2;
+}
+
+
+
+
+
+.hero {
+    min-height: 590px;
+
+    background-color: #10258f;
+
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    align-items: center;
+
+    gap: 20px;
+    padding: 22px 28px 32px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Sonic watermark in background */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    left: 15px;
+    bottom: 30px;
+
+    width: 1080px;
+    height: 540px;
+
+    background-image: url("sonicicon.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+
+/* Keep content above watermark */
+
+.hero-content,
+.hero-image {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+.hero h1 {
+    font-family: "BBH Hegarty", sans-serif;
+    font-size: clamp(30px, 3.3vw, 40px);
+    line-height: 0.95;
+
+    margin: 0 0 18px;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 span {
+    display: block;
+    font-size: 1.85em;
+}
+
+
+.description {
+    font-size: 23px;
+    line-height: 1.3;
+    margin: 0 0 26px;
+}
+
+
+.subscribe-text {
+    font-size: 23px;
+    line-height: 1.3;
+    margin: 0 0 20px;
+}
+
+
+
+
+.join-button {
+    width: 80%;
+    min-height: 87px;
+
+    border: none;
+    border-radius: 60px;
+
+    background: linear-gradient(110deg, #3976c5, #ff3c13);
+
+    color: white;
+
+    font-family: "Cal Sans", sans-serif;
+    font-size: 36px;
+
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.join-button:hover {
+    transform: scale(1.04);
+    filter: brightness(1.15);
+}
+
+.join-button:active {
+    transform: scale(0.98);
+}
+
+
+
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    min-height: 490px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    max-height: 515px;
+
+    object-fit: cover;
+    border-radius: 30px;
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+
+
+
+
+.footer {
+    min-height: 90px;
+
+    background-color: #050c38;
+
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+
+    align-items: center;
+    gap: 15px;
+
+    padding: 10px 15px;
+}
+
+
+/* Left side */
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-icon {
+    width: 85px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.footer-left h3 {
+    font-family: "Cal Sans", sans-serif;
+    font-size: 13px;
+    margin: 0 0 3px;
+}
+
+.footer-left p {
+    font-size: 11px;
+    line-height: 1.35;
+    color: #c2c7df;
+    margin: 0;
+    max-width: 180px;
+}
+
+
+/* Center */
+
+.footer-center {
+    text-align: center;
+    font-size: 12px;
+    color: #c2c7df;
+}
+
+.footer-center p {
+    margin: 8px 0 0;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-links a {
+    color: #c2c7df;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.social-links a:hover {
+    color: white;
+}
+
+.separator {
+    margin: 0 5px;
+}
+
+
+/* Right side */
+
+.footer-logo {
+    width: 155px;
+    justify-self: end;
+}
+
+
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.25s, visibility 0.25s;
+
+    z-index: 100;
+}
+
+
+/* Show popup */
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+
+
+.modal {
+    position: relative;
+    background-color: white;
+    color: #050c38;
+    width: 100%;
+    max-width: 460px;
+    padding: 45px 40px 35px;
+    border-radius: 35px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.modal h2 {
+    font-family: "BBH Hegarty", sans-serif;
+    font-size: 30px;
+    letter-spacing: 1px;
+    margin: 0 0 15px;
+}
+
+.modal-description {
+    font-family: "Nunito", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0 0 28px;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 58px;
+    padding: 0 18px;
+    box-sizing: border-box;
+    border: 2px solid #d5d9e8;
+    border-radius: 12px;
+    font-family: "Cal Sans", sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #1769ff;
+}
+
+.submit-button {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #1769ff, #00a9ff);
+    color: white;
+    font-family: "Cal Sans", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.submit-button:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+}
+
+.modal-disclaimer {
+    font-family: "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: #747b91;
+    margin: 20px 0 0;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #050c38;
+    cursor: pointer;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1);
+}
+
+
+/* Close button */
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    background: none;
+    border: none;
+
+    font-size: 26px;
+    color: #777;
+
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: black;
+}
+
+
+/* Modal heading */
+
+.modal h2 {
+    font-family: "Cal Sans", sans-serif;
+    font-size: 20px;
+    line-height: 1.2;
+
+    margin: 5px 0 22px;
+}
+
+
+
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+
+    font-family: "Cal Sans", sans-serif;
+    font-size: 16px;
+
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 45px;
+
+    border: 1px solid #aaa;
+    border-radius: 14px;
+
+    padding: 0 12px;
+
+    font-family: "Cal Sans", sans-serif;
+    font-size: 14px;
+
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.25);
+
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border: 2px solid #0735ec;
+    box-shadow: 0 0 5px rgba(7, 53, 236, 0.35);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+
+
+.consent-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin: 5px 0 14px;
+}
+
+.consent-group input {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+    margin: 0;
+
+    accent-color: #0735ec;
+    cursor: pointer;
+}
+
+.consent-group label {
+    font-family: "Cal Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.25;
+    cursor: pointer;
+}
+
+
+
+
+.submit-button {
+    width: 100%;
+    height: 37px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: #0735ec;
+    color: white;
+
+    font-family: "Cal Sans", sans-serif;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #2455ff;
+}
+
+
+/* Disclaimer */
+
+.disclaimer {
+    text-align: center;
+    color: #aaa;
+
+    font-size: 7px;
+    margin: 12px 0 0;
+}
+
+
+
+
+@media screen and (max-width: 850px) {
+
+    .hero {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 15px;
+        padding: 25px 20px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .description,
+    .subscribe-text {
+        font-size: 17px;
+    }
+
+    .join-button {
+        width: 100%;
+        min-height: 65px;
+        font-size: 27px;
+    }
+
+    .hero-image {
+        min-height: 350px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-logo {
+        display: none;
+    }
+
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        height: 90px;
+    }
+
+    .sega-logo {
+        width: 120px;
+        left: 18px;
+        top: 12px;
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+
+        padding: 30px 20px;
+        gap: 25px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero h1 span {
+        font-size: 1.65em;
+    }
+
+    .description,
+    .subscribe-text {
+        font-size: 18px;
+    }
+
+    .join-button {
+        width: 100%;
+        min-height: 65px;
+        font-size: 28px;
+    }
+
+    .hero-image {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .hero-image img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        height: auto;
+    }
+
+    .footer {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 10px;
+        gap: 20px;
+    }
+
+    .footer-left {
+        justify-content: center;
+    }
+
+    /* Footer typography */
+
+.footer-left h3 {
+    font-family: "Cal Sans", sans-serif;
+    font-size: 13px;
+    margin: 0 0 3px;
+}
+
+.footer-left p {
+    font-family: "Nunito", sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #c2c7df;
+    margin: 0;
+    max-width: 180px;
+}
+
+.footer-center {
+    font-family: "Nunito", sans-serif;
+    font-weight: 300;
+    text-align: center;
+    font-size: 12px;
+    color: #c2c7df;
+}
+
+.footer-center p {
+    margin: 8px 0 0;
+}
+
+.social-links {
+    font-weight: 400;
+}
+
+}
+
+
+@media screen and (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .description,
+    .subscribe-text {
+        font-size: 16px;
+    }
+
+    .modal {
+        padding: 28px 18px 18px;
+    }
+
+    .modal h2 {
+        font-size: 18px;
+    }
+
+}

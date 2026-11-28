@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sonic Adventure 3 | The Next Adventure</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Cal+Sans&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+    <script>
+        (function() {
+            emailjs.init({
+                publicKey: "l_waXbV7gqb9TwYoN",
+            });
+        })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <img src="sega_logo.svg" alt="SEGA Logo" class="sega-logo">
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                GET READY FOR THE NEXT
+                <span>ADVENTURE</span>
+            </h1>
+
+            <p class="description">
+                The adventure continues! Join Sonic and his friends in an
+                all-new journey filled with high-speed action, unforgettable
+                characters, and exciting new challenges. Sonic Adventure 3
+                is the next chapter in the legendary series, bringing a
+                brand-new world to explore and an adventure unlike anything
+                you've experienced before. The wait is almost over!
+            </p>
+
+            <p class="subscribe-text">
+                Subscribe for exclusive news, sneak peeks, and updates on
+                our next big adventure!
+            </p>
+
+            <button class="join-button" id="openForm">
+                Join the adventure!
+            </button>
+
+        </div>
+
+
+        <!-- GAME ARTWORK -->
+        <div class="hero-image">
+            <img src="sonic-shadow.png" alt="Sonic and Shadow - Sonic Adventure 3">
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-left">
+
+            <img src="sonicicon.png" alt="" class="footer-icon">
+
+            <div>
+                <h3>SONIC ADVENTURE 3</h3>
+                <p>
+                    Your source for the latest news, updates, and more
+                    surrounding the next Sonic Adventure!
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-center">
+
+            <nav class="social-links">
+                <a href="#">Youtube</a>
+                <span>|</span>
+                <a href="#">Instagram</a>
+                <span>|</span>
+                <a href="#">Discord</a>
+            </nav>
+
+            <p>
+                © 2026 Sonic Adventure 3 News. All rights reserved.
+            </p>
+
+            <p>
+                Contact us: officialsa3news@gmail.com
+                <span class="separator">|</span>
+                416 475 7803
+            </p>
+
+        </div>
+
+
+        <img src="sega_logo.svg" alt="SEGA Logo" class="footer-logo">
+
+    </footer>
+
+
+    <!-- REGISTRATION POPUP -->
+    <div class="modal-overlay" id="modal">
+
+ <div class="modal">
+    <button class="close-button" id="closeModal">&times;</button>
+
+    <h2>JOIN THE ADVENTURE!</h2>
+
+    <p class="modal-description">
+        Don't get left behind! Sign up today for early access
+        to the next big reveal and an exclusive launch offer.
+    </p>
+
+    <form id="signupForm">
+        <div class="form-group">
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                required
+            >
+        </div>
+
+        <button type="submit" class="submit-button">
+            GET EARLY ACCESS
+        </button>
+    </form>
+
+    <p class="modal-disclaimer">
+        Yes this game is 100% real, please stop asking.
+    </p>
+</div>
+
+
+    <!-- JAVASCRIPT -->
+<script src="script.js">
+
+</script>
+</body>
+</html>
